@@ -227,7 +227,7 @@ footer h3{color:#fff;font-size:22px}
 <section class="band alt" id="vie-club">
   <div class="in">
     <h2>La vie du club</h2>
-    <p class="lead">Des shakes, des ardoises et des victoires qu'on fête ensemble.</p>
+    <p class="lead">Des sourires, des ardoises et des victoires qu'on fête ensemble.</p>
     <div class="strip" id="vie" tabindex="0" role="region" aria-label="Photos de la vie du club"></div>
   </div>
 </section>
@@ -320,7 +320,7 @@ footer h3{color:#fff;font-size:22px}
     </div>
     <div>
       <h3>Bon à savoir</h3>
-      <p>Distributeur indépendant Herbalife Nutrition. Les produits de nutrition s'intègrent à une alimentation variée et équilibrée et à un mode de vie sain. Les résultats varient d'une personne à l'autre. Notre accompagnement ne remplace pas un avis médical. Pour votre santé, pratiquez une activité physique régulière (mangerbouger.fr).</p>
+      <p>Notre accompagnement s'appuie sur une alimentation variée et équilibrée et un mode de vie sain. Les résultats varient d'une personne à l'autre. Notre accompagnement ne remplace pas un avis médical. Pour votre santé, pratiquez une activité physique régulière (mangerbouger.fr).</p>
       <p>© <span id="y"></span> Factory Nutrition</p>
     </div>
   </div>
@@ -330,7 +330,7 @@ footer h3{color:#fff;font-size:22px}
 {
   // ====== PHOTOS : à remplir (fichiers dans le dossier photos/) ======
   const PHOTOS = {
-    club: ["photos/club-ardoise.jpg", "photos/club-selfie.jpg", "photos/club-escalier.jpg", "photos/club-salle.jpg"], // 3 en haut du site, puis la salle
+    club: ["photos/club-sabrina.jpg", "photos/club-selfie.jpg", "photos/club-escalier.jpg", "photos/club-salle.jpg"], // 3 en haut du site, puis la salle
     avis: [          // ce que les membres ont écrit sur l'ardoise, mot pour mot
       { mots: "La bonne humeur, les rires, les blagues, pas de jugement et la motivation", photo: "photos/avis-4.jpg" },
       { mots: "Gaieté, bienveillance, bonne humeur", photo: "photos/avis-1.jpg" },
@@ -339,8 +339,7 @@ footer h3{color:#fff;font-size:22px}
       { mots: "I love my club, thanks", photo: "photos/avis-5.jpg" }
     ],
     vie: [
-      { texte: "Un shake et un sourire", photo: "photos/vie-shake.jpg" },
-      { texte: "Sabrina fête ses −10,9 kg", photo: "photos/vie-sabrina.jpg" },
+      { texte: "Laetitia et Nathalie, tout sourire", photo: "photos/vie-laetitia.jpg" },
       { texte: "Jennet et son ardoise", photo: "photos/vie-jennet.jpg" },
       { texte: "Zélie, pendant son parcours", photo: "photos/vie-zelie.jpg" }
     ],
@@ -367,18 +366,13 @@ footer h3{color:#fff;font-size:22px}
   const $ = id => document.getElementById(id);
   const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
-  // illustrations de secours tant qu'il n'y a pas de photo
-  const shake = `<svg viewBox="0 0 400 440" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="440" fill="#f2601d"/><path d="M0 440V300l60 38v-38l60 38v-38l60 38V230h24v210z" fill="#d94e12"/><rect x="290" y="190" width="30" height="250" fill="#d94e12"/><g fill="#fff" opacity=".3"><circle cx="305" cy="160" r="16"/><circle cx="324" cy="130" r="22"/></g><path d="M0 440v-60h400v60z" fill="#b8400c"/><ellipse cx="200" cy="420" rx="90" ry="10" fill="#7a2a06" opacity=".45"/><path d="M215 160l30-104 20 5" fill="none" stroke="#1fb58f" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/><path d="M128 162c0-26 22-38 40-32 7-22 44-28 60-10 18-10 48 2 48 28 8 2 12 8 12 14z" fill="#fff6ee"/><path d="M134 160h136l-18 254h-100z" fill="#ffe9d8"/><path d="M140 196h124l-15 218h-94z" fill="#ff7f9a"/><path d="M144 270h116l-5 56H149z" fill="#221a14"/><text x="202" y="306" text-anchor="middle" fill="#fff" font-family="Big Shoulders Display,Impact,sans-serif" font-weight="900" font-size="26">FACTORY</text><path d="M80 400c34 24 92 26 124 2 6-4 10 2 6 6-34 38-108 38-140 0-4-6 4-12 10-8z" fill="#ffd34d"/><path d="M300 404c16-40 56-48 80-40-8 32-40 56-80 40z" fill="#1fb58f"/></svg>`;
-  const table = `<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="300" fill="#ff8a4a"/><rect y="200" width="400" height="100" fill="#f2601d"/><rect x="40" y="60" width="90" height="70" rx="6" fill="#ffd1b3" opacity=".6"/><rect x="160" y="60" width="90" height="70" rx="6" fill="#ffd1b3" opacity=".6"/><rect x="280" y="60" width="90" height="70" rx="6" fill="#ffd1b3" opacity=".6"/><rect x="30" y="190" width="340" height="16" rx="8" fill="#221a14"/><g fill="#fff"><path d="M90 150h28l-4 40H94z"/><path d="M186 150h28l-4 40h-20z"/><path d="M282 150h28l-4 40h-20z"/></g><g fill="#ff7f9a"><path d="M93 164h22l-3 26H96z"/><path d="M189 164h22l-3 26h-16z"/><path d="M285 164h22l-3 26h-16z"/></g><g fill="#1fb58f"><path d="M104 150l8-24" stroke="#1fb58f" stroke-width="4"/><path d="M200 150l8-24" stroke="#1fb58f" stroke-width="4"/><path d="M296 150l8-24" stroke="#1fb58f" stroke-width="4"/></g></svg>`;
-  const slate = `<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="300" fill="#221a14"/><rect x="90" y="60" width="220" height="160" rx="14" fill="#fff"/><path d="M120 110h120M120 145h160M120 180h90" stroke="#f2601d" stroke-width="10" stroke-linecap="round"/><path d="M262 172l14 14 26-30" fill="none" stroke="#1fb58f" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
   const face = (l, c) => `<svg viewBox="0 0 300 300" aria-hidden="true"><rect width="300" height="300" fill="${c}"/><circle cx="150" cy="122" r="56" fill="rgba(255,255,255,.9)"/><path d="M56 300c0-64 42-100 94-100s94 36 94 100z" fill="rgba(255,255,255,.9)"/><text x="150" y="140" text-anchor="middle" fill="${c}" font-family="Big Shoulders Display,Impact,sans-serif" font-weight="900" font-size="54">${l}</text></svg>`;
   const img = (src, alt) => `<img src="${esc(src)}" alt="${esc(alt)}" loading="lazy">`;
 
   const club = PHOTOS.club;
-  const alts = ["Laetitia montre son ardoise au club", "Matthias et une membre tout sourire", "Deux femmes devant l'escalier du club, où chaque marche marque des kilos perdus"];
-  const heroRes = ["Jessica", "Béatrice", "Véronique"].map(n => PHOTOS.membres.find(m => m.prenom === n)).filter(Boolean);
-  $("collage").innerHTML = [shake, table, slate].map((f, i) => `<div class="ph">${club[i] ? img(club[i], alts[i]) : heroRes[i] ? img(heroRes[i].photo, `${heroRes[i].prenom} avant et après, ${heroRes[i].res}`) : f}</div>`).join("");
-  $("clubpic").innerHTML = club[3] || club[0] ? img(club[3] || club[0], "L'intérieur du club Factory Nutrition à Strasbourg") : `<div class="ph">${table}</div>`;
+  const alts = ["Sabrina montre son ardoise au club", "Matthias et une membre tout sourire", "Deux femmes devant l'escalier du club, où chaque marche marque des kilos perdus"];
+  $("collage").innerHTML = club.slice(0, 3).map((f, i) => `<div class="ph">${img(f, alts[i])}</div>`).join("");
+  $("clubpic").innerHTML = img(club[3], "La salle du club Factory Nutrition à Strasbourg");
 
   $("gal").innerHTML = PHOTOS.membres.length
     ? `<div class="gal">${PHOTOS.membres.map(m => `<figure class="res" style="margin:0">${img(m.photo, m.prenom + " avant et après, " + m.res)}<div><b>${esc(m.prenom)}</b><span>${esc(m.res)}</span></div></figure>`).join("")}</div>`
