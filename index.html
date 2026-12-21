@@ -107,7 +107,7 @@ header .btn{min-height:44px;padding:0 20px;white-space:nowrap;flex:none}
 @media(max-width:760px){.crew{grid-template-columns:1fr}}
 .mem{background:#2e241d;border-radius:26px;overflow:hidden}
 .mem .pic{aspect-ratio:1;background:var(--or);overflow:hidden}
-.mem .pic img{width:100%;height:100%;object-fit:cover;transform:scale(1.08)}
+.mem .pic img{width:100%;height:100%;object-fit:cover}
 .mem div:last-child{padding:18px 22px}
 .mem h3{margin:0}.mem p{margin:4px 0 0;color:#c9b8a8;font-size:16px}
 
@@ -330,7 +330,7 @@ footer h3{color:#fff;font-size:22px}
 {
   // ====== PHOTOS : à remplir (fichiers dans le dossier photos/) ======
   const PHOTOS = {
-    club: ["photos/club-sabrina.jpg", "photos/club-selfie.jpg", "photos/club-escalier.jpg", "photos/club-salle.jpg"], // 3 en haut du site, puis la salle
+    club: ["photos/club-ardoise.jpg", "photos/club-selfie.jpg", "photos/club-escalier.jpg", "photos/club-salle.jpg"], // 3 en haut du site, puis la salle
     avis: [          // ce que les membres ont écrit sur l'ardoise, mot pour mot
       { mots: "La bonne humeur, les rires, les blagues, pas de jugement et la motivation", photo: "photos/avis-4.jpg" },
       { mots: "Gaieté, bienveillance, bonne humeur", photo: "photos/avis-1.jpg" },
@@ -339,7 +339,8 @@ footer h3{color:#fff;font-size:22px}
       { mots: "I love my club, thanks", photo: "photos/avis-5.jpg" }
     ],
     vie: [
-      { texte: "Laetitia et Nathalie, tout sourire", photo: "photos/vie-laetitia.jpg" },
+      { texte: "Matthias et Vincent, tout sourire", photo: "photos/vie-matthias-vincent.jpg" },
+      { texte: "Sabrina fête ses −10,9 kg", photo: "photos/vie-sabrina.jpg" },
       { texte: "Jennet et son ardoise", photo: "photos/vie-jennet.jpg" },
       { texte: "Zélie, pendant son parcours", photo: "photos/vie-zelie.jpg" }
     ],
@@ -370,7 +371,7 @@ footer h3{color:#fff;font-size:22px}
   const img = (src, alt) => `<img src="${esc(src)}" alt="${esc(alt)}" loading="lazy">`;
 
   const club = PHOTOS.club;
-  const alts = ["Sabrina montre son ardoise au club", "Matthias et une membre tout sourire", "Deux femmes devant l'escalier du club, où chaque marche marque des kilos perdus"];
+  const alts = ["Laetitia montre son ardoise au club", "Matthias et une membre tout sourire", "Deux femmes devant l'escalier du club, où chaque marche marque des kilos perdus"];
   $("collage").innerHTML = club.slice(0, 3).map((f, i) => `<div class="ph">${img(f, alts[i])}</div>`).join("");
   $("clubpic").innerHTML = img(club[3], "La salle du club Factory Nutrition à Strasbourg");
 
