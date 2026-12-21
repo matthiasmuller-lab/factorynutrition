@@ -70,7 +70,8 @@ header .btn{min-height:44px;padding:0 20px}
 /* results */
 .gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:18px;margin-top:34px}
 .res{background:var(--card);border-radius:22px;overflow:hidden;box-shadow:var(--sh);text-decoration:none}
-.res img{aspect-ratio:4/5;width:100%;object-fit:cover}
+.res img{aspect-ratio:4/5;width:100%;object-fit:contain;background:#2d4a3e}
+.collage img{object-position:top}
 .res div{padding:12px 16px}.res b{font-size:18px}.res span{color:var(--ord);font-weight:700;margin-left:6px}
 .res-empty{margin-top:28px;background:var(--card);border:2px dashed var(--line);border-radius:22px;padding:28px;color:var(--soft)}
 
@@ -182,7 +183,7 @@ footer h3{color:#fff;font-size:22px}
   <div class="in">
     <div class="kick">Résultats</div>
     <h2>Les transformations du club</h2>
-    <p class="lead">Chaque parcours est photographié au club, le jour du bilan, avec l'accord du membre.</p>
+    <p class="lead">Des membres du club, avant et après, photographiés avec leur accord. Les résultats varient d'une personne à l'autre.</p>
     <div id="gal"></div>
   </div>
 </section>
@@ -307,8 +308,23 @@ footer h3{color:#fff;font-size:22px}
   // ====== PHOTOS : à remplir (fichiers dans le dossier photos/) ======
   const PHOTOS = {
     club: [],        // ex. ["photos/club-1.jpg", "photos/club-2.jpg", "photos/club-3.jpg"]
-    equipe: {},      // ex. { Matthias: "photos/matthias.jpg" }
-    membres: []      // ex. [{ prenom: "Julie", kg: "8", photo: "photos/julie-8kg.jpg" }]
+    equipe: { "Valérie": "photos/equipe-valerie.jpg", "Nathalie": "photos/equipe-nathalie.jpg" },
+    membres: [       // résultat affiché tel quel
+      { prenom: "Béatrice", res: "−33 kg", photo: "photos/beatrice.jpg" },
+      { prenom: "Jessica", res: "−15 kg", photo: "photos/jessica.jpg" },
+      { prenom: "Valérie", res: "−15 kg", photo: "photos/valerie.jpg" },
+      { prenom: "Zélie", res: "−12 kg", photo: "photos/zelie.jpg" },
+      { prenom: "Charlotte", res: "−12 kg", photo: "photos/charlotte.jpg" },
+      { prenom: "Jennet", res: "−12 kg", photo: "photos/jennet.jpg" },
+      { prenom: "Chris", res: "−12 kg", photo: "photos/chris.jpg" },
+      { prenom: "Nathalie", res: "−12 kg", photo: "photos/nathalie.jpg" },
+      { prenom: "Salam", res: "−11 kg", photo: "photos/salam.jpg" },
+      { prenom: "Anne-Christine", res: "−10 kg", photo: "photos/anne-christine.jpg" },
+      { prenom: "Véronique", res: "−5 kg", photo: "photos/veronique.jpg" },
+      { prenom: "Noémie", res: "−5 kg", photo: "photos/noemie.jpg" },
+      { prenom: "Vincent", res: "−4 kg", photo: "photos/vincent.jpg" },
+      { prenom: "Matthias", res: "+15 kg, prise de masse", photo: "photos/matthias.jpg" }
+    ]
   };
   // ===================================================================
 
@@ -324,11 +340,12 @@ footer h3{color:#fff;font-size:22px}
 
   const club = PHOTOS.club;
   const alts = ["Les membres réunis au club Factory Nutrition", "Le petit-déjeuner au club", "Un bilan au club"];
-  $("collage").innerHTML = [shake, table, slate].map((f, i) => `<div class="ph">${club[i] ? img(club[i], alts[i]) : f}</div>`).join("");
+  const heroRes = ["Jessica", "Béatrice", "Véronique"].map(n => PHOTOS.membres.find(m => m.prenom === n)).filter(Boolean);
+  $("collage").innerHTML = [shake, table, slate].map((f, i) => `<div class="ph">${club[i] ? img(club[i], alts[i]) : heroRes[i] ? img(heroRes[i].photo, `${heroRes[i].prenom} avant et après, ${heroRes[i].res}`) : f}</div>`).join("");
   $("clubpic").innerHTML = club[3] || club[0] ? img(club[3] || club[0], "L'intérieur du club Factory Nutrition à Strasbourg") : `<div class="ph">${table}</div>`;
 
   $("gal").innerHTML = PHOTOS.membres.length
-    ? `<div class="gal">${PHOTOS.membres.map(m => `<figure class="res" style="margin:0">${img(m.photo, "Bilan de " + m.prenom + " au club")}<div><b>${esc(m.prenom)}</b>${m.kg ? `<span>−${esc(m.kg)} kg</span>` : ""}</div></figure>`).join("")}</div>`
+    ? `<div class="gal">${PHOTOS.membres.map(m => `<figure class="res" style="margin:0">${img(m.photo, m.prenom + " avant et après, " + m.res)}<div><b>${esc(m.prenom)}</b><span>${esc(m.res)}</span></div></figure>`).join("")}</div>`
     : `<div class="res-empty">Les premiers parcours des membres arrivent bientôt ici. En attendant, suivez-les sur <a class="link" href="https://www.instagram.com/factorynutrition/">Instagram</a>.</div>`;
 
   const team = [["Matthias", "Coach, fondateur du club", "#f2601d"], ["Valérie", "Coach", "#1fb58f"], ["Nathalie", "Coach", "#e8304a"]];
