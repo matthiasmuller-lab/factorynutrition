@@ -331,7 +331,7 @@ footer h3{color:#fff;font-size:22px}
 {
   // ====== PHOTOS : à remplir (fichiers dans le dossier photos/) ======
   const PHOTOS = {
-    club: ["photos/club-ardoise.jpg", "photos/club-selfie.jpg", "photos/club-escalier.jpg", "photos/club-salle.jpg"], // 3 en haut du site, puis la salle
+    club: ["photos/club-ardoise.jpg", "photos/club-selfie.jpg", "photos/club-escalier.jpg", "photos/club-grande-salle.jpg"], // 3 en haut du site, puis la salle
     avis: [          // ce que les membres ont écrit sur l'ardoise, mot pour mot
       { mots: "La bonne humeur, les rires, les blagues, pas de jugement et la motivation", photo: "photos/avis-4.jpg" },
       { mots: "Gaieté, bienveillance, bonne humeur", photo: "photos/avis-1.jpg" },
@@ -343,7 +343,8 @@ footer h3{color:#fff;font-size:22px}
       { texte: "Matthias et Vincent, tout sourire", photo: "photos/vie-matthias-vincent.jpg" },
       { texte: "Sabrina fête ses −10,9 kg", photo: "photos/vie-sabrina.jpg" },
       { texte: "Jennet et son ardoise", photo: "photos/vie-jennet.jpg" },
-      { texte: "Zélie, pendant son parcours", photo: "photos/vie-zelie.jpg" }
+      { texte: "Zélie, pendant son parcours", photo: "photos/vie-zelie.jpg" },
+      { texte: "Moment masque avec Matthias et Nathalie", photo: "photos/vie-masques.jpg" }
     ],
     equipe: { "Matthias": "photos/equipe-matthias.jpg", "Valérie": "photos/equipe-valerie.jpg", "Nathalie": "photos/equipe-nathalie-ardoise.jpg" },
     membres: [       // résultat affiché tel quel
@@ -374,7 +375,7 @@ footer h3{color:#fff;font-size:22px}
   const club = PHOTOS.club;
   const alts = ["Laetitia montre son ardoise au club", "Matthias et une membre tout sourire", "Deux femmes devant l'escalier du club, où chaque marche marque des kilos perdus"];
   $("collage").innerHTML = club.slice(0, 3).map((f, i) => `<div class="ph">${img(f, alts[i])}</div>`).join("");
-  $("clubpic").innerHTML = img(club[3], "La salle du club Factory Nutrition à Strasbourg");
+  $("clubpic").innerHTML = img(club[3], "Les membres réunis dans la salle du club Factory Nutrition à Strasbourg");
 
   $("gal").innerHTML = PHOTOS.membres.length
     ? `<div class="gal">${PHOTOS.membres.map(m => `<figure class="res" style="margin:0">${img(m.photo, m.prenom + " avant et après, " + m.res)}<div><b>${esc(m.prenom)}</b><span>${esc(m.res)}</span></div></figure>`).join("")}</div>`
