@@ -18,6 +18,7 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "HealthAndBeautyBusiness", "name": "Factory Nutrition", "description": "Club de nutrition à Strasbourg : perte de poids et remise en forme avec un coach. Premier bilan offert.", "url": "https://factorynutrition.fr/", "image": "https://factorynutrition.fr/photos/partage.jpg", "logo": "https://factorynutrition.fr/icone-apple.png", "telephone": "+33761711997", "address": {"@type": "PostalAddress", "streetAddress": "33 rue du Maréchal Lefebvre", "addressLocality": "Strasbourg", "postalCode": "67100", "addressCountry": "FR"}, "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "07:00", "closes": "11:00"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "08:00", "closes": "11:00"}], "areaServed": "Strasbourg", "sameAs": ["https://www.instagram.com/factorynutrition/", "https://www.facebook.com/p/Factory-Nutrition-61586151450545/"]}</script>
 <link rel="icon" type="image/svg+xml" href="icone.svg">
 <link rel="apple-touch-icon" href="icone-apple.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Comment se passe le bilan offert ?", "acceptedAnswer": {"@type": "Answer", "text": "Vous venez au club et vous faites le point avec un coach : vos habitudes, votre énergie, votre sommeil et vos objectifs. Le bilan comprend aussi un scan corporel. Il est gratuit et sans engagement."}}, {"@type": "Question", "name": "Faut-il être sportif pour venir au club ?", "acceptedAnswer": {"@type": "Answer", "text": "Non. Le club s'adresse à tout le monde, quel que soit votre niveau. On avance à votre rythme, et bouger un peu chaque jour suffit pour commencer."}}, {"@type": "Question", "name": "Le club, c'est seulement pour perdre du poids ?", "acceptedAnswer": {"@type": "Answer", "text": "Non. Certains viennent pour perdre du poids, d'autres pour affiner leur silhouette, retrouver de l'énergie, reprendre le sport ou prendre du muscle. Le programme est construit avec vous, selon votre objectif."}}, {"@type": "Question", "name": "Au bout de combien de temps voit-on des résultats ?", "acceptedAnswer": {"@type": "Answer", "text": "Chacun avance à son rythme. On vise une perte progressive, plus facile à garder, et vos progrès sont notés à chaque passage au club pour suivre votre évolution."}}, {"@type": "Question", "name": "Quand peut-on venir au club ?", "acceptedAnswer": {"@type": "Answer", "text": "Du lundi au vendredi de 7h à 11h, et le samedi de 8h à 11h. Le club est fermé le dimanche. Il se trouve au 33 rue du Maréchal Lefebvre, à Strasbourg."}}, {"@type": "Question", "name": "Combien ça coûte ?", "acceptedAnswer": {"@type": "Answer", "text": "Le premier bilan est offert. On parle ensuite ensemble de la suite qui correspond à votre objectif, sans engagement."}}, {"@type": "Question", "name": "Comment réserver mon bilan offert ?", "acceptedAnswer": {"@type": "Answer", "text": "Remplissez le formulaire en bas de cette page, écrivez-nous sur WhatsApp ou appelez le 07 61 71 19 97. Un coach vous recontacte pour choisir le bon créneau."}}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
@@ -156,6 +157,7 @@ footer .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax
 footer .logo{color:#fff;margin-bottom:16px}footer .logo svg{height:150px;width:auto}
 footer p{margin:0 0 .6em}footer a{color:#fff}
 footer h3{color:#fff;font-size:22px}
+.faq{display:grid;gap:14px;margin-top:30px;max-width:820px}.faq .tip summary::after{content:"Voir la réponse"}.faq .tip[open] summary::after{content:"Refermer"}
 </style>
 </head>
 <body>
@@ -247,6 +249,23 @@ footer h3{color:#fff;font-size:22px}
     <h2>Des coachs présents du lundi au samedi</h2>
     <p class="lead">À chaque passage, Matthias, Valérie et Nathalie vous accueillent, prennent de vos nouvelles et suivent l'évolution de chacun.</p>
     <div class="crew" id="crew"></div>
+  </div>
+</section>
+
+<section class="band alt" id="questions">
+  <div class="in">
+    <div class="kick">Questions fréquentes</div>
+    <h2>Vos questions sur le club</h2>
+    <p class="lead">Ce qu'on nous demande le plus souvent avant de pousser la porte du club.</p>
+    <div class="faq">
+      <details class="tip"><summary><b>Comment se passe le bilan offert ?</b></summary><p>Vous venez au club et vous faites le point avec un coach : vos habitudes, votre énergie, votre sommeil et vos objectifs. Le bilan comprend aussi un scan corporel. Il est gratuit et sans engagement.</p></details>
+      <details class="tip"><summary><b>Faut-il être sportif pour venir au club ?</b></summary><p>Non. Le club s'adresse à tout le monde, quel que soit votre niveau. On avance à votre rythme, et bouger un peu chaque jour suffit pour commencer.</p></details>
+      <details class="tip"><summary><b>Le club, c'est seulement pour perdre du poids ?</b></summary><p>Non. Certains viennent pour perdre du poids, d'autres pour affiner leur silhouette, retrouver de l'énergie, reprendre le sport ou prendre du muscle. Le programme est construit avec vous, selon votre objectif.</p></details>
+      <details class="tip"><summary><b>Au bout de combien de temps voit-on des résultats ?</b></summary><p>Chacun avance à son rythme. On vise une perte progressive, plus facile à garder, et vos progrès sont notés à chaque passage au club pour suivre votre évolution.</p></details>
+      <details class="tip"><summary><b>Quand peut-on venir au club ?</b></summary><p>Du lundi au vendredi de 7h à 11h, et le samedi de 8h à 11h. Le club est fermé le dimanche. Il se trouve au 33 rue du Maréchal Lefebvre, à Strasbourg.</p></details>
+      <details class="tip"><summary><b>Combien ça coûte ?</b></summary><p>Le premier bilan est offert. On parle ensuite ensemble de la suite qui correspond à votre objectif, sans engagement.</p></details>
+      <details class="tip"><summary><b>Comment réserver mon bilan offert ?</b></summary><p>Remplissez le formulaire en bas de cette page, écrivez-nous sur WhatsApp ou appelez le 07 61 71 19 97. Un coach vous recontacte pour choisir le bon créneau.</p></details>
+    </div>
   </div>
 </section>
 
