@@ -3,12 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Factory Nutrition</title>
+<title>Factory Nutrition | Club de nutrition et perte de poids à Strasbourg</title>
 <meta name="claude:search" content="Site d'un club de nutrition à Strasbourg pour perdre du poids et se remettre en forme : photos du club, parcours et paroles des membres, conseils, équipe de coachs, adresse et horaires, formulaire pour réserver un bilan offert. Mise en page claire sur fond blanc avec bandeaux vert profond et titres façon enseigne d'usine. Site vitrine, landing page de coach bien-être.">
-<meta name="description" content="Factory Nutrition, club de nutrition à Strasbourg. Perte de poids et remise en forme avec un coach, du lundi au samedi. Votre premier bilan est offert.">
+<meta name="description" content="Club de nutrition à Strasbourg, 33 rue du Maréchal Lefebvre. Perte de poids et remise en forme avec un coach, du lundi au samedi dès 7h. Premier bilan offert.">
 <meta property="og:title" content="Factory Nutrition, club de nutrition à Strasbourg">
 <meta property="og:description" content="Perte de poids et remise en forme avec un coach, du lundi au samedi. Votre premier bilan est offert.">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://factorynutrition.fr/">
+<meta property="og:image" content="https://factorynutrition.fr/photos/partage.jpg">
+<meta property="og:locale" content="fr_FR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://factorynutrition.fr/">
+<meta name="theme-color" content="#2f6b4f">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "HealthAndBeautyBusiness", "name": "Factory Nutrition", "description": "Club de nutrition à Strasbourg : perte de poids et remise en forme avec un coach. Premier bilan offert.", "url": "https://factorynutrition.fr/", "image": "https://factorynutrition.fr/photos/partage.jpg", "logo": "https://factorynutrition.fr/icone-apple.png", "telephone": "+33761711997", "address": {"@type": "PostalAddress", "streetAddress": "33 rue du Maréchal Lefebvre", "addressLocality": "Strasbourg", "postalCode": "67100", "addressCountry": "FR"}, "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "07:00", "closes": "11:00"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "08:00", "closes": "11:00"}], "areaServed": "Strasbourg", "sameAs": ["https://www.instagram.com/factorynutrition/", "https://www.facebook.com/p/Factory-Nutrition-61586151450545/"]}</script>
 <link rel="icon" type="image/svg+xml" href="icone.svg">
 <link rel="apple-touch-icon" href="icone-apple.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -374,7 +381,7 @@ footer h3{color:#fff;font-size:22px}
   const img = (src, alt) => `<img src="${esc(src)}" alt="${esc(alt)}" loading="lazy">`;
 
   const club = PHOTOS.club;
-  const alts = ["Laetitia montre son ardoise au club", "Matthias et une membre tout sourire", "Deux femmes devant l'escalier du club, où chaque marche marque des kilos perdus"];
+  const alts = ["Laetitia montre son ardoise au club Factory Nutrition de Strasbourg", "Matthias et une membre tout sourire", "Deux femmes devant l'escalier du club, où chaque marche marque des kilos perdus"];
   $("collage").innerHTML = club.slice(0, 3).map((f, i) => `<div class="ph">${img(f, alts[i])}</div>`).join("");
   $("clubpic").innerHTML = img(club[3], "Les membres réunis dans la salle du club Factory Nutrition à Strasbourg");
 
