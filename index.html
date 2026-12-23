@@ -398,23 +398,25 @@ footer h3{color:#fff;font-size:22px}
   const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
   const face = (l, c) => `<svg viewBox="0 0 300 300" aria-hidden="true"><rect width="300" height="300" fill="${c}"/><circle cx="150" cy="122" r="56" fill="rgba(255,255,255,.9)"/><path d="M56 300c0-64 42-100 94-100s94 36 94 100z" fill="rgba(255,255,255,.9)"/><text x="150" y="140" text-anchor="middle" fill="${c}" font-family="Big Shoulders Display,Impact,sans-serif" font-weight="900" font-size="54">${l}</text></svg>`;
-  const img = (src, alt) => `<img src="${esc(src)}" alt="${esc(alt)}" loading="lazy">`;
+  // photos/web/ : versions légères (480 et 800 px), le téléphone choisit la bonne ; le .jpg reste en secours
+  const web = (src, w) => src.replace("photos/", "photos/web/").replace(".jpg", `-${w}.webp`);
+  const img = (src, alt, sizes, top) => `<img ${top ? 'fetchpriority="high"' : 'loading="lazy"'} sizes="${sizes}" srcset="${esc(web(src, 480))} 480w, ${esc(web(src, 800))} 800w" src="${esc(src)}" alt="${esc(alt)}">`;
 
   const club = PHOTOS.club;
   const alts = ["Laetitia montre son ardoise au club Factory Nutrition de Strasbourg", "Matthias et une membre tout sourire", "Deux femmes devant l'escalier du club, où chaque marche marque des kilos perdus"];
-  $("collage").innerHTML = club.slice(0, 3).map((f, i) => `<div class="ph">${img(f, alts[i])}</div>`).join("");
-  $("clubpic").innerHTML = img(club[3], "Les membres réunis dans la salle du club Factory Nutrition à Strasbourg");
+  $("collage").innerHTML = club.slice(0, 3).map((f, i) => `<div class="ph">${img(f, alts[i], "(max-width:860px) 50vw, 330px", true)}</div>`).join("");
+  $("clubpic").innerHTML = img(club[3], "Les membres réunis dans la salle du club Factory Nutrition à Strasbourg", "(max-width:860px) 92vw, 600px");
 
   $("gal").innerHTML = PHOTOS.membres.length
-    ? `<div class="gal">${PHOTOS.membres.map(m => `<figure class="res" style="margin:0">${img(m.photo, m.prenom + " avant et après, " + m.res)}<div><b>${esc(m.prenom)}</b><span>${esc(m.res)}</span></div></figure>`).join("")}</div>`
+    ? `<div class="gal">${PHOTOS.membres.map(m => `<figure class="res" style="margin:0">${img(m.photo, m.prenom + " avant et après, " + m.res, "(max-width:480px) 92vw, 300px")}<div><b>${esc(m.prenom)}</b><span>${esc(m.res)}</span></div></figure>`).join("")}</div>`
     : `<div class="res-empty">Les premiers parcours des membres arrivent bientôt ici. En attendant, suivez-les sur <a class="link" href="https://www.instagram.com/factorynutrition/">Instagram</a>.</div>`;
 
-  const strip = (list, cap) => list.map(x => `<figure>${img(x.photo, cap(x))}<figcaption>${esc(cap(x))}</figcaption></figure>`).join("");
+  const strip = (list, cap) => list.map(x => `<figure>${img(x.photo, cap(x), "260px")}<figcaption>${esc(cap(x))}</figcaption></figure>`).join("");
   $("avis").innerHTML = strip(PHOTOS.avis, x => "« " + x.mots + " »");
   $("vie").innerHTML = strip(PHOTOS.vie, x => x.texte);
 
   const team = [["Matthias", "Coach, fondateur du club", "#2f6b4f"], ["Valérie", "Coach", "#1fb58f"], ["Nathalie", "Coach", "#e8304a"]];
-  $("crew").innerHTML = team.map(([n, r, c]) => `<div class="mem"><div class="pic">${PHOTOS.equipe[n] ? img(PHOTOS.equipe[n], n + ", coach chez Factory Nutrition") : face(n[0], c)}</div><div><h3>${n}</h3><p>${r}</p></div></div>`).join("");
+  $("crew").innerHTML = team.map(([n, r, c]) => `<div class="mem"><div class="pic">${PHOTOS.equipe[n] ? img(PHOTOS.equipe[n], n + ", coach chez Factory Nutrition", "(max-width:760px) 92vw, 400px") : face(n[0], c)}</div><div><h3>${n}</h3><p>${r}</p></div></div>`).join("");
 
   const tips = [
     ["Le petit-déjeuner qui tient jusqu'à midi", "Protéines et fibres, le bon départ", "Un petit-déjeuner riche en protéines et en fibres rassasie plus longtemps qu'un repas sucré, et limite les grignotages de la matinée. C'est pour ça qu'au club, la journée commence par un petit-déjeuner équilibré.", ""],
